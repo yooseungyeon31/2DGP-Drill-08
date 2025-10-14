@@ -25,26 +25,30 @@ def a_down(e):
     from sdl2 import SDLK_a
     return e[0] == 'INPUT' and e[1].type == SDL_KEYDOWN and e[1].key == SDLK_a
 
+
+
+
 class AutoRun:
 
     def __init__(self, boy):
         self.boy = boy
 
-
     def enter(self,e):
-        self.boy.dir = 0
+        self.boy.scale = 150 #크기
+
 
     def exit(self,e):
         pass
 
     def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
+        self.boy.x += self.boy.dir * 5
 
     def draw(self):
         if self.boy.face_dir == 1: # right
-            self.boy.image.clip_composite_draw(self.boy.frame * 100, 300, 100, 100, 3.141592/2, '', self.boy.x -25, self.boy.y -25,100,100)
+            self.boy.image.clip_draw(self.boy.frame * 100, 100, 100, 100, self.boy.x , self.boy.y ,100,100)
         else: # face_dir == -1: # left
-            self.boy.image.clip_composite_draw(self.boy.frame * 100, 200, 100, 100, -3.141592/2, '', self.boy.x+25, self.boy.y-25,100,100)
+            self.boy.image.clip_draw(self.boy.frame * 100, 0, 100, 100, self.boy.x, self.boy.y,100,100)
 
 
 
@@ -136,10 +140,9 @@ class Boy:
             self.IDLE,
             {
                 self.SLEEP : {space_down : self.IDLE},
-                self.IDLE : {time_out: self.SLEEP, right_up: self.RUN, right_down : self.RUN, left_up: self.RUN, left_down : self.RUN,
-                        },
-                self.RUN : {right_down: self.IDLE, right_up: self.IDLE, left_down: self.IDLE,left_up:self.IDLE}
-
+                self.IDLE : {time_out: self.SLEEP, right_up: self.RUN, right_down : self.RUN, left_up: self.RUN, left_down : self.RUN, a_down: self.AUTORUN },
+                self.RUN : {right_down: self.IDLE, right_up: self.IDLE, left_down: self.IDLE,left_up:self.IDLE},
+                self.AUTORUN: {time_out: self.IDLE, right_down: self.RUN, left_down:self.RUN }
             })
 
 
