@@ -45,6 +45,10 @@ class AutoRun:
     def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
         self.boy.x += self.boy.dir * 5
+        #화면 밖 안나가게 하기
+        if self.boy.x <25 or self.boy.x >775:
+            self.boy.dir *= -1 #방향 전환
+            self.boy.face_dir= self.boy.dir #바라보는 방향도 전환
 
     def draw(self):
         if self.boy.face_dir == 1: # right
