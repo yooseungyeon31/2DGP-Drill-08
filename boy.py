@@ -50,6 +50,9 @@ class AutoRun:
         if self.boy.x <25 or self.boy.x >775:
             self.boy.dir *= -1 #방향 전환
             self.boy.face_dir= self.boy.dir #바라보는 방향도 전환
+        #자동 달리기 5초 후 멈추기
+        if get_time() - self.boy.wait_start_time > 5.0:
+            self.boy.state_machine.handle_state_event(('TIME_OUT',None))
 
     def draw(self):
         if self.boy.face_dir == 1: # right
