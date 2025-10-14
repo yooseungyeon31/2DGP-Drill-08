@@ -35,6 +35,7 @@ class AutoRun:
 
     def enter(self,e):
         self.boy.scale = 150 #크기
+        self.boy.speed = 15 #속도
         self.boy.dir = self.boy.face_dir
         if self.boy.dir == 0: self.boy.dir = 1
 
@@ -44,7 +45,7 @@ class AutoRun:
 
     def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
-        self.boy.x += self.boy.dir * 5
+        self.boy.x += self.boy.dir * self.boy.speed
         #화면 밖 안나가게 하기
         if self.boy.x <25 or self.boy.x >775:
             self.boy.dir *= -1 #방향 전환
