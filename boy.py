@@ -35,6 +35,8 @@ class AutoRun:
 
     def enter(self,e):
         self.boy.scale = 150 #크기
+        self.boy.dir = self.boy.face_dir
+        if self.boy.dir == 0: self.boy.dir = 1
 
 
     def exit(self,e):
