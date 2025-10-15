@@ -42,7 +42,7 @@ class AutoRun:
         self.boy.dir = self.boy.face_dir
         if self.boy.dir == 0: self.boy.dir = 1
 
-        self.boy.y = 130
+        self.boy.y = 130 #위치
 
 
         self.boy.wait_start_time = get_time()
