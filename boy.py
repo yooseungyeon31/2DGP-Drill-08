@@ -45,6 +45,9 @@ class AutoRun:
         self.boy.y = 130
 
 
+        self.boy.wait_start_time = get_time()
+
+
     def exit(self,e):
         self.boy.scale = 100
         self.boy.speed = 5
