@@ -32,15 +32,25 @@ class AutoRun:
 
     def __init__(self, boy):
         self.boy = boy
+        self.y = boy.y
+
 
     def enter(self,e):
-        self.boy.scale = 150 #크기
+        self.boy.scale = 250 #크기
         self.boy.speed = 15 #속도
+
         self.boy.dir = self.boy.face_dir
         if self.boy.dir == 0: self.boy.dir = 1
 
+        self.boy.y = 130
+
 
     def exit(self,e):
+        self.boy.scale = 100
+        self.boy.speed = 5
+        self.boy.dir = 0
+        self.boy.y=90
+
         pass
 
     def do(self):
@@ -53,6 +63,8 @@ class AutoRun:
         #자동 달리기 5초 후 멈추기
         if get_time() - self.boy.wait_start_time > 5.0:
             self.boy.state_machine.handle_state_event(('TIME_OUT',None))
+
+
 
     def draw(self):
         if self.boy.face_dir == 1: # right
@@ -117,6 +129,7 @@ class Idle:
     def enter(self,e):
         self.boy.dir = 0
         self.boy.wait_start_time = get_time()
+        self.boy.y = 90
 
     def exit(self,e):
         pass
