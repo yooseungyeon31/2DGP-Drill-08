@@ -37,7 +37,7 @@ class AutoRun:
 
     def enter(self,e):
         self.boy.scale = 250 #크기
-        self.boy.speed = 15 #속도
+        self.boy.speed = 20 #속도
 
         self.boy.dir = self.boy.face_dir
         if self.boy.dir == 0: self.boy.dir = 1
